@@ -532,24 +532,17 @@ if __name__ == '__main__':
     enginelight = 0x3E4
     fs = [1, 20, 5, 5, 5, 5, 5, 6]
     
-    enginedata = [1, 2, 3, 4, 5, 6, 7, 0b10000000]
-    data = [1, 2, 3, 4, 5, 6, 7, 8]
     dlc = 8
     
-    rpmdata = [0, 0, 3, 4, 5, 6, 7, 8]
     rpm_value = 0
     
-    
-    speeddata = [0, 0, 9, 9, 9, 9, 9, 9]
-    temppressdata = [0, 0, 9, 9, 9, 9]
 
     a = 0
-    #gear =  [9, 9, 9, 9, 9, 9, 9, a]
     
     speed_value = 0
     temppress = 150
 
-    #can.Send(gear, data, dlc)
+
 
     readbuf = []
 
@@ -574,56 +567,6 @@ if __name__ == '__main__':
             if fs[7] >= 6:
                 fs[7] = 0
             i = 0
-        #can.Send(gear, data, dlc)
-        #rpm_value = (rpm_value + 1) % 900
-        #rpmdata[0] = (rpm_value >> 8) & 0xFF  
-        #rpmdata[1] = rpm_value & 0xFF
-        #can.Send(rpm, rpmdata, dlc)
-        
-        #speed_value = (speed_value + 5) % 3550
-        #speeddata[0] = (speed_value >> 8) & 0xFF  
-        #speeddata[1] = speed_value & 0xFF
-        #speeddata[2] = (speed_value >> 8) & 0xFF  
-        #speeddata[3] = speed_value & 0xFF
-        #speeddata[6] = (speed_value >> 8) & 0xFF  
-        #speeddata[7] = speed_value & 0xFF
-        #can.Send(speed, fsspeed, dlc)
-        #can.Send(pressure, speeddata, dlc)
-        #can.Send(temperature, speeddata, dlc)
-        #i += 1
-        #if i >= 100:
-         #   i = 0
-         #   flashing = not flashing 
-        #if flashing:
-            #print("flashing")
-         #   enginedata[7] = 0b10000000
-          #  enginedata[6] = 3 
-            #can.Send(enginelight, enginedata, dlc)
-            #can.Send(gear, enginedata, dlc)
-           # can.Send(speed, speeddata, dlc)
-        #else:
-            #print("working")
-         #   enginedata[7] = 0b01111111
-          #  enginedata[6] = 5
-            #can.Send(enginelight, enginedata, dlc)
-        #can.Send(0x470, gear, dlc)
-        #print("0x470")
-        #time.sleep(0.01)
-        #can.Send(0x360, gear, dlc)
-        #print("0x360")
-        #time.sleep(0.01)
-        #can.Send(0x372, gear, dlc)
-        #print("0x361")
-        #time.sleep(0.01)
-        #can.Send(0x361, gear, dlc)
-        #time.sleep(0.01)
-        #can.Send(0x3E0, gear, dlc)
-        #time.sleep(0.01)
-        #can.Send(0x360, gear, dlc)
-        #print(gear)
-        #print("help")
-        #a += 1
-        #gear[7] = a
         led.off()
         time.sleep(0.1)
         #print("help")
