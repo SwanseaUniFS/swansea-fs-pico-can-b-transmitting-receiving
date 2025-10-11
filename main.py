@@ -530,6 +530,9 @@ if __name__ == '__main__':
     temperature = 0x3E0
     gear = 0x470
     enginelight = 0x3E4
+
+
+
     fs = [1, 20, 5, 5, 5, 5, 5, 6]
     
     dlc = 8
@@ -550,15 +553,19 @@ if __name__ == '__main__':
     led.on()
     time.sleep(1)
     led.off()
-
     i = 0
+    number = 0
     flashing = False
     print("Working")
     while True: 
         print("Loop Start")
         led.on()
+        number +=1
+        number0 = (number>>8) & 0xFF
+        number1 = number & 0xFF
+        fs[0] = number0
+        fs[1] = number1
         can.Send(speed, fs, dlc)
-        fs[1] += 10
         can.Send(rpm, fs, dlc)
         can.Send(gear, fs, dlc)
         i += 1
@@ -570,5 +577,10 @@ if __name__ == '__main__':
         led.off()
         time.sleep(0.1)
         #print("help")
+        print()
+        print(fs)
+        print("Loop End")
+        if number >= 1000: #CHANGE HERE to for different value
+            number = 0
 
     print("--------------------------------------------------------")
