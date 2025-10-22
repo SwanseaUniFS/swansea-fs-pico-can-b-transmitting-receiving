@@ -562,70 +562,38 @@ if __name__ == '__main__':
     flashing = False
     print("Working")
     while True: 
-        print("Loop Start")
+        #print("Loop Start")
         led.on()
-        can.Send(speed, fs, dlc)
-        fs[1] += 10
-        can.Send(rpm, fs, dlc)
-        can.Send(gear, fs, dlc)
         i += 1
-        if i >= 20:
+        #print(hex(4))
+        for i in range(500):
+            #print(i)
+            if i != gear:
+                
+                can.Send(i, fs, dlc)
+        if i >= 1:
+            can.Send(gear, fs, dlc)
+            print("Gear", fs[7])
             fs[7] += 1
             if fs[7] >= 6:
                 fs[7] = 0
             i = 0
-        #can.Send(gear, data, dlc)
-        #rpm_value = (rpm_value + 1) % 900
-        #rpmdata[0] = (rpm_value >> 8) & 0xFF  
-        #rpmdata[1] = rpm_value & 0xFF
-        #can.Send(rpm, rpmdata, dlc)
-        
-        #speed_value = (speed_value + 5) % 3550
-        #speeddata[0] = (speed_value >> 8) & 0xFF  
-        #speeddata[1] = speed_value & 0xFF
-        #speeddata[2] = (speed_value >> 8) & 0xFF  
-        #speeddata[3] = speed_value & 0xFF
-        #speeddata[6] = (speed_value >> 8) & 0xFF  
-        #speeddata[7] = speed_value & 0xFF
-        #can.Send(speed, fsspeed, dlc)
-        #can.Send(pressure, speeddata, dlc)
-        #can.Send(temperature, speeddata, dlc)
-        #i += 1
-        #if i >= 100:
-         #   i = 0
-         #   flashing = not flashing 
-        #if flashing:
-            #print("flashing")
-         #   enginedata[7] = 0b10000000
-          #  enginedata[6] = 3 
-            #can.Send(enginelight, enginedata, dlc)
-            #can.Send(gear, enginedata, dlc)
-           # can.Send(speed, speeddata, dlc)
-        #else:
-            #print("working")
-         #   enginedata[7] = 0b01111111
-          #  enginedata[6] = 5
-            #can.Send(enginelight, enginedata, dlc)
-        #can.Send(0x470, gear, dlc)
-        #print("0x470")
-        #time.sleep(0.01)
-        #can.Send(0x360, gear, dlc)
-        #print("0x360")
-        #time.sleep(0.01)
-        #can.Send(0x372, gear, dlc)
-        #print("0x361")
-        #time.sleep(0.01)
-        #can.Send(0x361, gear, dlc)
-        #time.sleep(0.01)
-        #can.Send(0x3E0, gear, dlc)
-        #time.sleep(0.01)
-        #can.Send(0x360, gear, dlc)
-        #print(gear)
-        #print("help")
-        #a += 1
-        #gear[7] = a
         led.off()
-        time.sleep(0.1)
-        #print("help")
+    """
+    Stuff to test
+    Increase amount of spurious sends until gear misses values
+    switch to gear-rpm-only-used-in-comp to check if that works
+    switch to multithreading
+    So tried running the above code,
+    it sends 500 canbus values which don't have the id of gear
+    then sends 1 gear of a particular value.
+    the screen doesn't display that value and skips it
+    3 -> 5 instead of 3 -> 4 we know it didn't pick it up.
+    The old code was basically fine, never missing a value.
+    The new code only got about 2/5 of them.
+    Need to go through the multithreaded code to understand how it works
+    Look into running system profiler to see what bits of code are taking too long.
+    """
+    
 
     print("--------------------------------------------------------")
