@@ -561,16 +561,27 @@ if __name__ == '__main__':
     i = 0
     flashing = False
     print("Working")
+    value = True
     while True: 
         #print("Loop Start")
         led.on()
         i += 1
         #print(hex(4))
-        for i in range(500):
+        for j in range(500):
             #print(i)
-            if i != gear:
-                
-                can.Send(i, fs, dlc)
+            if j != gear:
+                can.Send(j, fs, dlc)
+                can.Send(rpm,fs,dlc)
+                can.Send(speed, fs, dlc)
+                can.Send(voltage, fs, dlc)
+                if value:
+                    fs[0] = 100
+                    fs[1] = 100
+                else:
+                    fs[0] = 0
+                    fs[1] = 0
+                value = not value
+        
         if i >= 1:
             can.Send(gear, fs, dlc)
             print("Gear", fs[7])
@@ -578,6 +589,12 @@ if __name__ == '__main__':
             if fs[7] >= 6:
                 fs[7] = 0
             i = 0
+            
+        #for j in range(50):
+         #   #print(i)
+          #  if j != gear:
+           #     can.Send(j, fs, dlc)
+        
         led.off()
     """
     Stuff to test
