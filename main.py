@@ -522,26 +522,23 @@ if __name__ == '__main__':
     print("init...")
     can.Init()
     print("send data...")
-    #360 - 700
-    speed = 0x370
-    rpm = 0x360
-    voltage = 0x372
-    pressure = 0x361
-    temperature = 0x3E0
-    gear = 0x470
-    enginelight = 0x3E4
-    fs = [1, 20, 5, 5, 5, 5, 5, 6]
     
-    enginedata = [1, 2, 3, 4, 5, 6, 7, 0b10000000]
-    data = [1, 2, 3, 4, 5, 6, 7, 8]
-    dlc = 8
+    rpm = 0x2000 # rpm throttle position, water temperature, air temperature manifold absolute pressure
+    oilPress = 0x2001 # manifold absolute pressure, lambda, kph, oil pressure
+    oilTempVolt = 0x2002 # fuel pressure, oil temperature, voltage, fuel consump
+    gear = 0x2003 # gear, advance, injection, fuel cons,
     
-    rpmdata = [0, 0, 3, 4, 5, 6, 7, 8]
-    rpm_value = 0
+    """
+    Each bit that isn't 0 is a bit of data you need to get.
+    rpm is the first 2 bytes. it will read it as 1 then 5. (1 * 256 + 5 = 261)
+    you should get 261 out from the rpm.
+    I haven't made them change values at all.
+    """
+    rpmData = [5, 1, 0, 0, 0, 0, 0, 0]
+    oilPressData = [0, 0, 0, 0, 0, 0, 5, 1]
+    oilTempVoltData = [0, 0, 5, 1, 4, 1, 0, 0]
+    gearData = [5, 1, 0, 0, 0, 0, 0, 0,
     
-    
-    speeddata = [0, 0, 9, 9, 9, 9, 9, 9]
-    temppressdata = [0, 0, 9, 9, 9, 9]
 
     a = 0
     #gear =  [9, 9, 9, 9, 9, 9, 9, a]
@@ -564,36 +561,12 @@ if __name__ == '__main__':
     while True: 
         #print("Loop Start")
         led.on()
-        i += 1
-        #print(hex(4))
-        for i in range(500):
-            #print(i)
-            if i != gear:
-                
-                can.Send(i, fs, dlc)
-        if i >= 1:
-            can.Send(gear, fs, dlc)
-            print("Gear", fs[7])
-            fs[7] += 1
-            if fs[7] >= 6:
-                fs[7] = 0
-            i = 0
+        can.Send(rpm, rpmData, dlc)
+        can.Send(oilPress, oilPressData, dlc)
+        can.Send(oilTempVolt, oilTempVoltData, dlc)
+        can.Send(gear, gearData, dlc)
+        
         led.off()
-    """
-    Stuff to test
-    Increase amount of spurious sends until gear misses values
-    switch to gear-rpm-only-used-in-comp to check if that works
-    switch to multithreading
-    So tried running the above code,
-    it sends 500 canbus values which don't have the id of gear
-    then sends 1 gear of a particular value.
-    the screen doesn't display that value and skips it
-    3 -> 5 instead of 3 -> 4 we know it didn't pick it up.
-    The old code was basically fine, never missing a value.
-    The new code only got about 2/5 of them.
-    Need to go through the multithreaded code to understand how it works
-    Look into running system profiler to see what bits of code are taking too long.
-    """
     
 
     print("--------------------------------------------------------")
